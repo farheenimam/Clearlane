@@ -1,10 +1,54 @@
+<p align="center">
+  <img src="web/src/app/icon.svg" alt="Clearlane logo" width="72">
+</p>
+
 # Clearlane — Import Document Cross-Check for Pakistan
 
-Checks an importer's supplier documents (commercial invoice, packing list, bill of lading) **before** the Goods
-Declaration is filed. It reads the documents, cross-checks them against each other, checks Pakistan permit rules
-(PSQCA, PTA, DRAP) with citations to official sources, gives a verdict in Urdu (clear / fix first / hold risk),
-drafts a fix request to the supplier in English or Chinese, re-checks corrected documents and hands the clearing
-agent a pre-filled GD checklist. Every verdict and finding can be overridden by a human, and every action is audited.
+Clearlane helps Pakistani importers and clearing agents catch document mismatches and permit issues **before** a
+Goods Declaration (GD) is filed. It checks commercial invoices, packing lists, and bills of lading, then gives
+an auditable, human-reviewable result.
+
+<p align="center">
+  <img src="reports/screens/overview.png" alt="Clearlane dashboard overview" width="100%">
+</p>
+
+## Problem and solution
+
+Import clearance depends on several documents agreeing with one another and satisfying applicable permit rules.
+Manual review is time-consuming, and a missed mismatch or missing approval can delay a shipment.
+
+Clearlane extracts shipment details, compares documents, and checks its Pakistan rules library (PSQCA, PTA, and
+DRAP) with citations to official source text. It flags blockers and warnings, drafts supplier correction requests
+in English or Chinese, and prepares a GD checklist. Verdicts and findings remain reviewable and overridable by a
+human; actions are audited.
+
+## Team
+
+- Farheen Imam
+- Arisha Mumtaz
+
+## Agent structure
+
+| Stage | Responsibility | Implementation |
+|---|---|---|
+| Intake | Identify each document and its language | Gemini |
+| Extraction | Read document fields and attach confidence | Gemini vision |
+| Cross-check | Compare extracted values and find blockers or warnings | Deterministic Python rules; no LLM |
+| Compliance | Match Pakistan permit rules and provide citations | Rules table and retrieval (RAG) |
+| Verdict | Decide clear / fix first / hold risk and write the Urdu summary | Outcome by code; Gemini text behind a value-diff check |
+| Supplier message | Draft a correction request in English or Chinese | Gemini with value checks; sent only after approval |
+| Re-check | Compare corrected documents with previous findings | Pipeline and deterministic finding states |
+| GD checklist | Pre-fill the clearing agent's checklist | Deterministic Python |
+
+Agent code lives in `backend/app/agents/`; the pipeline coordinates the stages.
+
+## Models used
+
+The project uses Google's Gemini models, selected per stage and configured in `backend/app/config/models.yaml`.
+Gemini 3.8 Flash is the primary model for extraction, compliance, verdicts, and judging, with Gemini 3.6 Flash
+and Gemini 3.5 Flash Lite as configured fallbacks. Intake and supplier-message drafting use Gemini 3.5 Flash Lite
+with Gemini 3.6 Flash as fallback. Embeddings are configured to use Gemini Embedding 2. Deterministic cross-checks
+and checklist generation do not use a model.
 
 ## How it works
 

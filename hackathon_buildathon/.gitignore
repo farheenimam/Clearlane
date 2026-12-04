@@ -25,6 +25,11 @@ out/
 coverage/
 playwright-report/
 test-results/
+.vercel/
+.turbo/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # data
 data/objects/
