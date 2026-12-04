@@ -42,7 +42,9 @@ human; actions are audited.
 
 Agent code lives in `backend/app/agents/`; the pipeline coordinates the stages.
 
-![Demo](Clearlane_Agent_Workflow_Progression.gif)
+<p align="center">
+  <img src="Clearlane_Agent_Workflow_Progression.gif" alt="Demo">
+</p>
 
 ## Models used
 
