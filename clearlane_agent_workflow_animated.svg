@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1060" width="1200" height="1060" role="img" aria-label="Clearlane animated agent workflow" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa4b2"/></marker>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#080b0f"/></linearGradient>
+<style>
+text{font-family:Inter,'Segoe UI',Arial,sans-serif}
+.t{font-weight:700;font-size:14px;fill:#f5f7fa;text-anchor:middle}
+.s{font-size:11.5px;fill:#9aa4b2;text-anchor:middle}
+.h1{font-weight:800;font-size:28px;fill:#f5f7fa}
+.h2{font-size:13px;fill:#9aa4b2}
+.g{font-weight:700;font-size:11px;letter-spacing:1.5px;fill:#6b7686}
+.lb{font-size:11.5px;fill:#d5dbe3;text-anchor:middle}
+.lg{font-size:12px;fill:#cbd5e1}
+.bn{font-weight:800;font-size:11px;fill:#0d1117;text-anchor:middle}
+.n{stroke-width:1.8;animation:pu 20s ease-in-out infinite}
+.ag{fill:#161b22;stroke:#f97316;--c:#f97316}
+.en{fill:#101c2e;stroke:#3b82f6;--c:#3b82f6}
+.hu{fill:#2a2010;stroke:#f59e0b;--c:#f59e0b}
+.de{fill:#241338;stroke:#c084fc;--c:#c084fc}
+.ev{fill:#0c2a40;stroke:#38bdf8;--c:#38bdf8}
+.ho{fill:#2e1414;stroke:#ef4444;--c:#ef4444}
+.ok{fill:#0f2a1a;stroke:#22c55e;--c:#22c55e}
+.ln{fill:none;stroke:#9aa4b2;stroke-width:1.8;stroke-linejoin:round;stroke-dasharray:7 5;marker-end:url(#ar);animation:fl 1s linear infinite}
+.pl{fill:#0d1117;stroke:#3a4352}
+.grp{fill:#0f141b;stroke:#232b36}
+.bc{fill:#f97316}
+@keyframes fl{to{stroke-dashoffset:-12}}
+@keyframes pu{0%{filter:none;stroke-width:1.8}2.5%,7%{filter:drop-shadow(0 0 9px var(--c));stroke-width:3.2}12%,100%{filter:none;stroke-width:1.8}}
+@media (prefers-reduced-motion:reduce){.n,.ln{animation:none}}
+</style>
+</defs>
+<rect width="1200" height="1060" fill="url(#bg)"/>
+<rect x="6" y="6" width="1188" height="1048" rx="22" fill="none" stroke="#f97316" stroke-opacity=".75" stroke-width="2"/>
+<text x="40" y="46" class="h1">Clearlane · Agent Workflow</text>
+<text x="40" y="68" class="h2">Import document cross-check for Pakistan — before the Goods Declaration is filed</text>
+
+<rect x="28" y="80" width="378" height="146" rx="14" class="grp"/>
+<rect x="414" y="80" width="758" height="146" rx="14" class="grp"/>
+<text x="44" y="100" class="g">INTAKE</text>
+<text x="430" y="100" class="g">ANALYSIS PIPELINE · MVP</text>
+
+<rect x="40" y="118" width="170" height="92" rx="14" class="n ag" style="animation-delay:0s"/>
+<text x="125" y="148" class="t">WhatsApp Intake</text><text x="125" y="168" class="s">Photos · PDFs</text><text x="125" y="185" class="s">Voice Notes</text>
+<rect x="230" y="118" width="170" height="92" rx="14" class="n ag" style="animation-delay:1.2s"/>
+<text x="315" y="148" class="t">Intake Agent</text><text x="315" y="168" class="s">Document Type · Language</text><text x="315" y="185" class="s">Image Quality</text>
+<rect x="420" y="118" width="170" height="92" rx="14" class="n ag" style="animation-delay:2.4s"/>
+<text x="505" y="148" class="t">Extraction Agent</text><text x="505" y="168" class="s">LLM + Vision</text><text x="505" y="185" class="s">Fixed Schema + Confidence</text>
+<rect x="610" y="118" width="170" height="92" rx="14" class="n en" style="animation-delay:3.6s"/>
+<text x="695" y="148" class="t">Cross-Check Engine</text><text x="695" y="168" class="s">Deterministic Code</text><text x="695" y="185" class="s">Blockers + Warnings</text>
+<rect x="800" y="118" width="170" height="92" rx="14" class="n ag" style="animation-delay:4.8s"/>
+<text x="885" y="148" class="t">Compliance Agent</text><text x="885" y="168" class="s">Rules Table + RAG</text><text x="885" y="185" class="s">PK Regulatory Citations</text>
+<rect x="990" y="118" width="170" height="92" rx="14" class="n ag" style="animation-delay:6s"/>
+<text x="1075" y="148" class="t">Verdict Agent</text><text x="1075" y="168" class="s">Urdu / English Summary</text><text x="1075" y="185" class="s">Clear | Fix First | Hold Risk</text>
+
+<g><circle class="bc" cx="40" cy="118" r="11"/><text x="40" y="122" class="bn">1</text>
+<circle class="bc" cx="230" cy="118" r="11"/><text x="230" y="122" class="bn">2</text>
+<circle class="bc" cx="420" cy="118" r="11"/><text x="420" y="122" class="bn">3</text>
+<circle class="bc" cx="610" cy="118" r="11"/><text x="610" y="122" class="bn">4</text>
+<circle class="bc" cx="800" cy="118" r="11"/><text x="800" y="122" class="bn">5</text>
+<circle class="bc" cx="990" cy="118" r="11"/><text x="990" y="122" class="bn">6</text></g>
+
+<path class="ln" d="M210 164H228"/><path class="ln" d="M400 164H418"/><path class="ln" d="M590 164H608"/><path class="ln" d="M780 164H798"/><path class="ln" d="M970 164H988"/>
+<circle r="5" fill="#f97316"><animateMotion dur="6s" repeatCount="indefinite" path="M60 164H1150"/></circle>
+
+<path class="ln" d="M1075 210V240H600V268"/>
+<rect x="515" y="270" width="170" height="92" rx="14" class="n hu" style="animation-delay:7.2s"/>
+<text x="600" y="300" class="t">Human Review</text><text x="600" y="320" class="s">Importer / Clearing Agent</text><text x="600" y="337" class="s">Can override any verdict</text>
+<circle class="bc" cx="515" cy="270" r="11"/><text x="515" y="274" class="bn">7</text>
+
+<path class="ln" d="M600 362V410"/>
+<polygon points="600,412 710,460 600,508 490,460" class="n de" style="animation-delay:8.4s"/>
+<text x="600" y="457" class="t">Correction</text><text x="600" y="474" class="t">Required?</text>
+
+<path class="ln" d="M490 460H230V558"/>
+<path class="ln" d="M600 508V778"/>
+<path class="ln" d="M710 460H900V558"/>
+<rect x="350" y="449" width="40" height="22" rx="11" class="pl"/><text x="370" y="464" class="lb">Yes</text>
+<rect x="500" y="629" width="200" height="22" rx="11" class="pl"/><text x="600" y="644" class="lb">No / Cleared or Overridden</text>
+<rect x="730" y="449" width="150" height="22" rx="11" class="pl"/><text x="805" y="464" class="lb">Unresolved Hold Risk</text>
+
+<rect x="130" y="560" width="200" height="92" rx="14" class="n ag" style="animation-delay:9.6s"/>
+<text x="230" y="590" class="t">Supplier Message Agent</text><text x="230" y="610" class="s">English / Chinese</text><text x="230" y="627" class="s">Sent after importer approves</text>
+<circle class="bc" cx="130" cy="560" r="11"/><text x="130" y="564" class="bn">8</text>
+<path class="ln" d="M230 652V688"/>
+<rect x="120" y="690" width="220" height="48" rx="24" class="n ev" style="animation-delay:10.8s"/>
+<text x="230" y="719" class="t" style="font-size:13px">Corrected Documents Received</text>
+<path class="ln" d="M230 738V773"/>
+<rect x="130" y="775" width="200" height="80" rx="14" class="n ag" style="animation-delay:12s"/>
+<text x="230" y="805" class="t">Re-check Orchestrator</text><text x="230" y="825" class="s">Match Against Open Issues</text>
+<circle class="bc" cx="130" cy="775" r="11"/><text x="130" y="779" class="bn">9</text>
+<path class="ln" d="M230 855V903"/>
+<polygon points="230,905 330,950 230,995 130,950" class="n de" style="animation-delay:13.2s"/>
+<text x="230" y="947" class="t">All Issues</text><text x="230" y="964" class="t">Resolved?</text>
+
+<path class="ln" d="M330 950H420V825H488"/>
+<rect x="400" y="889" width="40" height="22" rx="11" class="pl"/><text x="420" y="904" class="lb">Yes</text>
+<path class="ln" d="M130 950H60V316H513"/>
+<rect x="40" y="629" width="40" height="22" rx="11" class="pl"/><text x="60" y="644" class="lb">No</text>
+
+<rect x="815" y="560" width="170" height="92" rx="14" class="n ho" style="animation-delay:15.6s"/>
+<text x="900" y="600" class="t">Hold / Human Review</text><text x="900" y="620" class="s">Unresolved Hold Risk</text>
+
+<rect x="490" y="780" width="220" height="90" rx="14" class="n ok" style="animation-delay:14.4s"/>
+<text x="600" y="810" class="t">GD Checklist Pipeline</text><text x="600" y="830" class="s">Pre-filled Declaration</text><text x="600" y="847" class="s">Checklist for Clearing Agent</text>
+<circle class="bc" cx="490" cy="780" r="11"/><text x="490" y="784" class="bn">10</text>
+<path class="ln" d="M600 870V948"/>
+<path class="ln" d="M900 652V988H732"/>
+<rect x="470" y="950" width="260" height="76" rx="14" class="n ok" style="animation-delay:16.8s"/>
+<text x="600" y="982" class="t">Clearance Outcome Logging</text><text x="600" y="1002" class="s">Held or Cleared + Reason</text>
+<circle class="bc" cx="470" cy="950" r="11"/><text x="470" y="954" class="bn">11</text>
+
+<text x="960" y="700" class="g">LEGEND</text>
+<circle cx="968" cy="722" r="5" fill="#f97316"/><text x="982" y="726" class="lg">AI agent</text>
+<circle cx="968" cy="746" r="5" fill="#3b82f6"/><text x="982" y="750" class="lg">Deterministic code</text>
+<circle cx="968" cy="770" r="5" fill="#f59e0b"/><text x="982" y="774" class="lg">Human review</text>
+<circle cx="968" cy="794" r="5" fill="#c084fc"/><text x="982" y="798" class="lg">Decision</text>
+<circle cx="968" cy="818" r="5" fill="#ef4444"/><text x="982" y="822" class="lg">Hold</text>
+<circle cx="968" cy="842" r="5" fill="#22c55e"/><text x="982" y="846" class="lg">Cleared / logged</text>
+<text x="40" y="1030" style="font-size:13px;font-weight:600;fill:#f97316">Smarter checks. Faster clearance.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkNTljMDc3MC00NTZmLTRiYWItODNmMi04ZTYyZjAwOThkNDUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBjQVAtBIWveXNMzivQlmxsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphMTY5MDlkMC1kM2Q1LTRiODktYmQ5Mi01YjhiOWVmMDczZjRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo+kz6lRKmaP8mfMEuKgL97gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggmSCUxrPfLmsG4vMB6wYXik2BobwretOOsplkQBIgfPukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCo1hNcOIiwMl0X7szYt1uwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINrSD15HNfTo+vQZ8ySiVrQ3CVe3FRnhN3vPQbizEUL3ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSQpZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ1OWMwNzcwLTQ1NmYtNGJhYi04M2YyLThlNjJmMDA5OGQ0NS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjljZDFmMDJhLTMwMjEtNDlkMC1hMzgzLTE2Mjk2Zjg3N2Q2MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCZIJTGs98uawbi8wHrBheKTYGhvCt6046ymWRAEiB8+6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggmlrJuU12lTrg8XznXWZ92KOHBmT+M0xFeQLz+TdUGsmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggD008gtgV13EuB6LL61mfJF/MOjc2V2IajV3jQv40Tn50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMg/IDlFLRMM5TO4ChVZE9iceYEBGEErjef9rePPKKM3a8aJQXBA9eKj49UeFDsRY5waI0Z55YCQ6jn0ugLBWNU=</c2pa:manifest></metadata></svg>
