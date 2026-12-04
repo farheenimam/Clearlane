@@ -1,0 +1,29 @@
+# Model routing. IDs verified against ai.google.dev / aistudio docs on 2026-11-24.
+# Prices: USD per 1M tokens (paid tier). gemini-3.8-flash prices double from 2027-01-01 (update then).
+defaults:
+  timeout_s: 45
+  max_retries: 3
+  backoff_base_s: 1.0
+  backoff_max_s: 20.0
+  breaker_failures: 5
+  breaker_cooldown_s: 30
+stages:
+  intake:      { model: gemini-3.5-flash-lite, fallback: [gemini-3.6-flash], max_output_tokens: 512,  temperature: 0.0, timeout_s: 20 }
+  extraction:  { model: gemini-3.8-flash, fallback: [gemini-3.6-flash, gemini-3.5-flash-lite],      max_output_tokens: 8192, temperature: 0.0, timeout_s: 60 }
+  compliance:  { model: gemini-3.8-flash, fallback: [gemini-3.6-flash, gemini-3.5-flash-lite],      max_output_tokens: 1024, temperature: 0.0, timeout_s: 25 }
+  verdict:     { model: gemini-3.8-flash, fallback: [gemini-3.6-flash, gemini-3.5-flash-lite], max_output_tokens: 2048, temperature: 0.2, timeout_s: 30 }
+  supplier:    { model: gemini-3.5-flash-lite, fallback: [gemini-3.6-flash], max_output_tokens: 2048, temperature: 0.2, timeout_s: 30 }
+  judge:       { model: gemini-3.8-flash, fallback: [gemini-3.6-flash, gemini-3.5-flash-lite], max_output_tokens: 512,  temperature: 0.0, timeout_s: 25 }
+embedding:
+  model: gemini-embedding-2
+  dimensions: 1536
+prices:
+  gemini-3.8-flash:      { input: 0.75, output: 3.75, cached: 0.075 }
+  gemini-3.5-flash-lite: { input: 0.30, output: 2.50, cached: 0.03 }
+  gemini-3.1-pro-preview: { input: 2.00, output: 12.00, cached: 0.20 }
+  gemini-embedding-2:    { input: 0.20, output: 0.0, cached: 0.0 }
+# Client-side rate limits (requests per minute). Set to the quota shown for your key in AI Studio.
+rpm:
+  gemini-3.8-flash: 10
+  gemini-3.5-flash-lite: 15
+  gemini-embedding-2: 100

@@ -1,0 +1,593 @@
+openapi: 3.1.0
+info:
+  title: Import Document Cross-Check (Pakistan) API
+  version: 0.1.0
+  description: |
+    Contract shared by backend (FastAPI) and frontend (Next.js). Source of truth for both.
+    Auth: httpOnly cookie `session` (JWT) + header `X-CSRF-Token` on mutating requests.
+    All resources are tenant-scoped to the caller's org; cross-org access returns 404.
+servers:
+  - url: http://localhost:8000/v1
+security:
+  - cookieAuth: []
+
+tags:
+  - name: auth
+  - name: cases
+  - name: documents
+  - name: findings
+  - name: verdicts
+  - name: supplier
+  - name: checklist
+  - name: overrides
+  - name: rules
+  - name: audit
+  - name: metrics
+
+paths:
+  /auth/register:
+    post:
+      tags: [auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RegisterRequest' }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /auth/login:
+    post:
+      tags: [auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200':
+          description: Sets session + csrf cookies
+          content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+  /auth/logout:
+    post:
+      tags: [auth]
+      responses: { '204': { description: Logged out } }
+  /auth/me:
+    get:
+      tags: [auth]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /cases:
+    get:
+      tags: [cases]
+      parameters:
+        - { name: cursor, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CasePage' } } } }
+    post:
+      tags: [cases]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/CaseCreate' } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Case' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+  /cases/{caseId}:
+    parameters: [ { $ref: '#/components/parameters/caseId' } ]
+    get:
+      tags: [cases]
+      responses:
+        '200': { description: Full case view, content: { application/json: { schema: { $ref: '#/components/schemas/CaseDetail' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+  /cases/{caseId}/events:
+    parameters: [ { $ref: '#/components/parameters/caseId' } ]
+    get:
+      tags: [cases]
+      summary: Server-sent events stream of pipeline status
+      responses:
+        '200':
+          description: 'text/event-stream; each `data:` line is a JSON StatusEvent'
+          content: { text/event-stream: { schema: { $ref: '#/components/schemas/StatusEvent' } } }
+
+  /cases/{caseId}/documents/upload-url:
+    parameters: [ { $ref: '#/components/parameters/caseId' } ]
+    post:
+      tags: [documents]
+      summary: Get a presigned PUT URL (5 min). Importer only.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/UploadUrlRequest' } } }
+      responses:
+        '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/UploadUrl' } } } }
+        '413': { $ref: '#/components/responses/Error' }
+        '415': { $ref: '#/components/responses/Error' }
+  /cases/{caseId}/documents/{documentId}/finalize:
+    parameters: [ { $ref: '#/components/parameters/caseId' }, { $ref: '#/components/parameters/documentId' } ]
+    post:
+      tags: [documents]
+      summary: Validate the stored object (magic bytes, size, pages) and enqueue the pipeline
+      responses:
+        '202': { description: Accepted, content: { application/json: { schema: { $ref: '#/components/schemas/Document' } } } }
+        '415': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /cases/{caseId}/documents/{documentId}/file:
+    parameters: [ { $ref: '#/components/parameters/caseId' }, { $ref: '#/components/parameters/documentId' } ]
+    get:
+      tags: [documents]
+      summary: Short-lived signed GET URL (60 s)
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, required: [url, expires_at], properties: { url: { type: string, format: uri }, expires_at: { type: string, format: date-time } } } } } }
+  /cases/{caseId}/recheck:
+    parameters: [ { $ref: '#/components/parameters/caseId' } ]
+    post:
+      tags: [documents]
+      summary: Re-run pipeline after corrected document versions were uploaded (supersedes_id set on upload)
+      responses:
+        '202': { description: Accepted, content: { application/json: { schema: { $ref: '#/components/schemas/Run' } } } }
+
+  /cases/{caseId}/findings:
+    parameters: [ { $ref: '#/components/parameters/caseId' } ]
+    get:
+      tags: [findings]
+      parameters:
+        - { name: tier, in: query, schema: { $ref: '#/components/schemas/Tier' } }
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/FindingStatus' } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Finding' } } } } }
+
+  /cases/{caseId}/verdict:
+    parameters: [ { $ref: '#/components/parameters/caseId' } ]
+    get:
+      tags: [verdicts]
+      parameters:
+        - { name: lang, in: query, schema: { type: string, enum: [ur, en], default: ur } }
+      responses:
+        '200': { description: Latest verdict, content: { application/json: { schema: { $ref: '#/components/schemas/Verdict' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /cases/{caseId}/supplier-messages:
+    parameters: [ { $ref: '#/components/parameters/caseId' } ]
+    get:
+      tags: [supplier]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/SupplierMessage' } } } } }
+    post:
+      tags: [supplier]
+      summary: Draft a fix message for open findings (importer only)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/SupplierMessageCreate' } } }
+      responses:
+        '201': { description: Drafted, content: { application/json: { schema: { $ref: '#/components/schemas/SupplierMessage' } } } }
+  /cases/{caseId}/supplier-messages/{messageId}/approve:
+    parameters: [ { $ref: '#/components/parameters/caseId' }, { $ref: '#/components/parameters/messageId' } ]
+    post:
+      tags: [supplier]
+      summary: Importer approves; only then can it be sent. Recipient must be allowlisted.
+      responses:
+        '200': { description: Approved, content: { application/json: { schema: { $ref: '#/components/schemas/SupplierMessage' } } } }
+        '409': { $ref: '#/components/responses/Error' }
+  /cases/{caseId}/supplier-messages/{messageId}/send:
+    parameters: [ { $ref: '#/components/parameters/caseId' }, { $ref: '#/components/parameters/messageId' } ]
+    post:
+      tags: [supplier]
+      responses:
+        '200': { description: Sent or handed off, content: { application/json: { schema: { $ref: '#/components/schemas/SupplierMessage' } } } }
+        '409': { description: Not approved / recipient not allowlisted, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+
+  /supplier-contacts:
+    get:
+      tags: [supplier]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/SupplierContact' } } } } }
+    post:
+      tags: [supplier]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/SupplierContactCreate' } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/SupplierContact' } } } }
+
+  /cases/{caseId}/checklist:
+    parameters: [ { $ref: '#/components/parameters/caseId' } ]
+    get:
+      tags: [checklist]
+      parameters:
+        - { name: format, in: query, schema: { type: string, enum: [json, html], default: json } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Checklist' } }, text/html: { schema: { type: string } } } }
+
+  /overrides:
+    post:
+      tags: [overrides]
+      summary: Override a finding status or a verdict outcome. Reason is mandatory.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/OverrideCreate' } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Override' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+
+  /cases/{caseId}/label-check:
+    parameters: [ { $ref: '#/components/parameters/caseId' } ]
+    post:
+      tags: [cases]
+      summary: Label/pack artwork check (later phase). Interface stub.
+      responses:
+        '501': { $ref: '#/components/responses/Error' }
+
+  /rules:
+    get:
+      tags: [rules]
+      parameters:
+        - { name: hs, in: query, schema: { type: string, pattern: '^[0-9.]{2,12}$' } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Rule' } } } } }
+  /sources/{sourceId}:
+    get:
+      tags: [rules]
+      parameters: [ { name: sourceId, in: path, required: true, schema: { type: string, format: uuid } } ]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Source' } } } }
+
+  /cases/{caseId}/audit:
+    parameters: [ { $ref: '#/components/parameters/caseId' } ]
+    get:
+      tags: [audit]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/AuditEntry' } } } } }
+
+  /metrics/runs:
+    get:
+      tags: [metrics]
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, default: 50, maximum: 200 } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/RunMetrics' } } } } }
+
+  /healthz:
+    get:
+      security: []
+      responses: { '200': { description: OK } }
+
+components:
+  securitySchemes:
+    cookieAuth: { type: apiKey, in: cookie, name: session }
+  parameters:
+    caseId: { name: caseId, in: path, required: true, schema: { type: string, format: uuid } }
+    documentId: { name: documentId, in: path, required: true, schema: { type: string, format: uuid } }
+    messageId: { name: messageId, in: path, required: true, schema: { type: string, format: uuid } }
+  responses:
+    Error:
+      description: Error
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, examples: [not_found, forbidden, validation_error, rate_limited, not_implemented] }
+        message: { type: string }
+        details: { type: object, additionalProperties: true }
+    Role: { type: string, enum: [importer, clearing_agent] }
+    RegisterRequest:
+      type: object
+      required: [email, password, org_name, role]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        password: { type: string, minLength: 12, maxLength: 128 }
+        org_name: { type: string, minLength: 2, maxLength: 120 }
+        role: { $ref: '#/components/schemas/Role' }
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+    Me:
+      type: object
+      required: [id, email, org_id, org_name, role]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string }
+        org_id: { type: string, format: uuid }
+        org_name: { type: string }
+        role: { $ref: '#/components/schemas/Role' }
+    CaseCreate:
+      type: object
+      required: [title, importer_name, importer_ntn]
+      properties:
+        title: { type: string, maxLength: 160 }
+        importer_name: { type: string, maxLength: 200 }
+        importer_ntn: { type: string, pattern: '^[0-9A-Za-z-]{5,20}$' }
+    CaseStatus: { type: string, enum: [awaiting_documents, processing, needs_review, fix_first, hold_risk, clear, failed] }
+    Case:
+      type: object
+      required: [id, title, importer_name, importer_ntn, status, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        importer_name: { type: string }
+        importer_ntn: { type: string }
+        status: { $ref: '#/components/schemas/CaseStatus' }
+        created_at: { type: string, format: date-time }
+        counts: { type: object, properties: { blocker: { type: integer }, warning: { type: integer }, pk_specific: { type: integer } } }
+    CasePage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/Case' } }
+        next_cursor: { type: [string, 'null'] }
+    CaseDetail:
+      allOf:
+        - $ref: '#/components/schemas/Case'
+        - type: object
+          required: [documents, findings, runs]
+          properties:
+            documents: { type: array, items: { $ref: '#/components/schemas/Document' } }
+            findings: { type: array, items: { $ref: '#/components/schemas/Finding' } }
+            verdict: { oneOf: [ { $ref: '#/components/schemas/Verdict' }, { type: 'null' } ] }
+            runs: { type: array, items: { $ref: '#/components/schemas/Run' } }
+    DocType: { type: string, enum: [commercial_invoice, packing_list, bill_of_lading, certificate, unknown] }
+    UploadUrlRequest:
+      type: object
+      required: [filename, mime, size_bytes]
+      properties:
+        filename: { type: string, maxLength: 200 }
+        mime: { type: string, enum: [application/pdf, image/jpeg, image/png, image/webp] }
+        size_bytes: { type: integer, minimum: 1, maximum: 15728640 }
+        declared_type: { $ref: '#/components/schemas/DocType' }
+        supersedes_id: { type: [string, 'null'], format: uuid, description: Set when uploading a corrected version }
+    UploadUrl:
+      type: object
+      required: [document_id, url, headers, expires_at]
+      properties:
+        document_id: { type: string, format: uuid }
+        url: { type: string, format: uri }
+        headers: { type: object, additionalProperties: { type: string } }
+        expires_at: { type: string, format: date-time }
+    ExtractedField:
+      type: object
+      required: [value, confidence]
+      properties:
+        value: { type: [string, number, 'null'] }
+        unit: { type: [string, 'null'] }
+        confidence: { type: number, minimum: 0, maximum: 1 }
+        page: { type: [integer, 'null'] }
+        bbox: { type: [array, 'null'], items: { type: number }, minItems: 4, maxItems: 4, description: 'normalised [x0,y0,x1,y1]' }
+        raw_text: { type: [string, 'null'] }
+        low_confidence: { type: boolean }
+    Document:
+      type: object
+      required: [id, case_id, doc_type, version, status, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        case_id: { type: string, format: uuid }
+        doc_type: { $ref: '#/components/schemas/DocType' }
+        language: { type: [string, 'null'], examples: [en, zh] }
+        version: { type: integer }
+        supersedes_id: { type: [string, 'null'], format: uuid }
+        status: { type: string, enum: [uploaded, received, reading, extracted, extraction_failed, rejected] }
+        quality: { type: [object, 'null'], properties: { legible: { type: boolean }, blur: { type: number }, skew_deg: { type: number } } }
+        fields: { type: object, additionalProperties: { $ref: '#/components/schemas/ExtractedField' } }
+        suspicious_instructions: { type: array, items: { type: string } }
+        created_at: { type: string, format: date-time }
+    Tier: { type: string, enum: [blocker, warning, pk_specific] }
+    FindingStatus: { type: string, enum: [open, closed, reopened, overridden] }
+    FindingValue:
+      type: object
+      required: [document_id, doc_type, value]
+      properties:
+        document_id: { type: string, format: uuid }
+        doc_type: { $ref: '#/components/schemas/DocType' }
+        value: { type: [string, number, 'null'] }
+        unit: { type: [string, 'null'] }
+        confidence: { type: number }
+    Citation:
+      type: object
+      required: [source_id, title, url, quote, fetched_at, sha256, status]
+      properties:
+        source_id: { type: string, format: uuid }
+        title: { type: string }
+        number: { type: [string, 'null'] }
+        url: { type: string, format: uri }
+        locator: { type: [string, 'null'] }
+        quote: { type: string, description: Verbatim span of a stored chunk }
+        effective_date: { type: [string, 'null'], format: date }
+        fetched_at: { type: string, format: date-time }
+        sha256: { type: string }
+        status: { type: string, enum: [verified, unverified] }
+    Finding:
+      type: object
+      required: [id, tier, severity, rule_code, field, values, suggested_fix, status, needs_human_review]
+      properties:
+        id: { type: string, format: uuid }
+        tier: { $ref: '#/components/schemas/Tier' }
+        severity: { type: string, enum: [high, medium, low] }
+        rule_code: { type: string, examples: [XCHK.WEIGHT.NET, PK.PSQCA.CERT_MISSING] }
+        field: { type: string }
+        title: { type: string }
+        values: { type: array, items: { $ref: '#/components/schemas/FindingValue' } }
+        suggested_fix: { type: string }
+        status: { $ref: '#/components/schemas/FindingStatus' }
+        needs_human_review: { type: boolean }
+        cannot_confirm: { type: boolean, description: Retrieval too weak to cite; human review required }
+        citations: { type: array, items: { $ref: '#/components/schemas/Citation' } }
+    Verdict:
+      type: object
+      required: [id, outcome, lang, text, value_diff_ok, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        outcome: { type: string, enum: [clear, fix_first, hold_risk] }
+        overridden_outcome: { type: [string, 'null'], enum: [clear, fix_first, hold_risk, null] }
+        lang: { type: string, enum: [ur, en] }
+        text: { type: string }
+        value_diff_ok: { type: boolean }
+        fallback_template_used: { type: boolean }
+        finding_ids: { type: array, items: { type: string, format: uuid } }
+        created_at: { type: string, format: date-time }
+    SupplierMessageCreate:
+      type: object
+      required: [language, recipient_id]
+      properties:
+        language: { type: string, enum: [en, zh] }
+        recipient_id: { type: string, format: uuid }
+        finding_ids: { type: array, items: { type: string, format: uuid }, description: Defaults to all open blocker + pk_specific }
+    SupplierMessage:
+      type: object
+      required: [id, language, body, status, value_diff_ok, recipient]
+      properties:
+        id: { type: string, format: uuid }
+        language: { type: string, enum: [en, zh] }
+        body: { type: string }
+        status: { type: string, enum: [draft, approved, sent, handed_off] }
+        value_diff_ok: { type: boolean }
+        recipient: { $ref: '#/components/schemas/SupplierContact' }
+        whatsapp_link: { type: [string, 'null'], format: uri }
+        approved_at: { type: [string, 'null'], format: date-time }
+        sent_at: { type: [string, 'null'], format: date-time }
+    SupplierContactCreate:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, maxLength: 160 }
+        email: { type: [string, 'null'], format: email }
+        whatsapp: { type: [string, 'null'], pattern: '^\+[1-9][0-9]{7,14}$' }
+    SupplierContact:
+      allOf:
+        - $ref: '#/components/schemas/SupplierContactCreate'
+        - type: object
+          required: [id, allowlisted]
+          properties:
+            id: { type: string, format: uuid }
+            allowlisted: { type: boolean }
+    Checklist:
+      type: object
+      required: [case_id, generated_at, items, open_blockers]
+      properties:
+        case_id: { type: string, format: uuid }
+        generated_at: { type: string, format: date-time }
+        open_blockers: { type: integer }
+        items:
+          type: array
+          items:
+            type: object
+            required: [key, label, value, status]
+            properties:
+              key: { type: string }
+              label: { type: string }
+              value: { type: [string, number, 'null'] }
+              source_doc: { $ref: '#/components/schemas/DocType' }
+              status: { type: string, enum: [ok, check, missing, overridden] }
+              note: { type: [string, 'null'] }
+    OverrideCreate:
+      type: object
+      required: [target_type, target_id, to_value, reason]
+      properties:
+        target_type: { type: string, enum: [finding, verdict] }
+        target_id: { type: string, format: uuid }
+        to_value: { type: string }
+        reason: { type: string, minLength: 10, maxLength: 1000 }
+    Override:
+      allOf:
+        - $ref: '#/components/schemas/OverrideCreate'
+        - type: object
+          required: [id, from_value, user_email, created_at]
+          properties:
+            id: { type: string, format: uuid }
+            from_value: { type: string }
+            user_email: { type: string }
+            created_at: { type: string, format: date-time }
+    Rule:
+      type: object
+      required: [id, hs_prefix, agency, requirement, status, source]
+      properties:
+        id: { type: string, format: uuid }
+        hs_prefix: { type: string }
+        product_label: { type: string }
+        agency: { type: string, enum: [PSQCA, PTA, DRAP, FOOD] }
+        requirement: { type: string }
+        required_document: { type: string }
+        standard_ref: { type: [string, 'null'] }
+        status: { type: string, enum: [verified, unverified] }
+        source: { $ref: '#/components/schemas/Source' }
+        source_locator: { type: [string, 'null'] }
+    Source:
+      type: object
+      required: [id, url, title, fetched_at, sha256, status]
+      properties:
+        id: { type: string, format: uuid }
+        url: { type: string, format: uri }
+        title: { type: string }
+        number: { type: [string, 'null'] }
+        issuer: { type: [string, 'null'] }
+        effective_date: { type: [string, 'null'], format: date }
+        superseded_by: { type: [string, 'null'], format: uuid }
+        fetched_at: { type: string, format: date-time }
+        sha256: { type: string }
+        status: { type: string, enum: [verified, unverified] }
+    Run:
+      type: object
+      required: [id, trigger, status, started_at]
+      properties:
+        id: { type: string, format: uuid }
+        trigger: { type: string, enum: [upload, recheck] }
+        status: { type: string, enum: [queued, running, succeeded, failed] }
+        started_at: { type: string, format: date-time }
+        finished_at: { type: [string, 'null'], format: date-time }
+        diff: { type: [object, 'null'], properties: { closed: { type: integer }, still_open: { type: integer }, reopened: { type: integer }, new: { type: integer } } }
+    StatusEvent:
+      type: object
+      required: [case_id, stage, state, at]
+      properties:
+        case_id: { type: string, format: uuid }
+        run_id: { type: string, format: uuid }
+        document_id: { type: [string, 'null'], format: uuid }
+        stage: { type: string, enum: [upload, intake, extraction, crosscheck, compliance, verdict, supplier_message, recheck, checklist] }
+        state: { type: string, enum: [received, reading, checking, done, failed, retrying] }
+        message: { type: [string, 'null'] }
+        at: { type: string, format: date-time }
+    AuditEntry:
+      type: object
+      required: [id, action, actor_email, target_type, target_id, at, hash]
+      properties:
+        id: { type: string, format: uuid }
+        action: { type: string, examples: [verdict.created, override.created, supplier_message.approved, supplier_message.sent] }
+        actor_email: { type: [string, 'null'] }
+        target_type: { type: string }
+        target_id: { type: string }
+        payload: { type: object, additionalProperties: true }
+        at: { type: string, format: date-time }
+        hash: { type: string }
+        prev_hash: { type: [string, 'null'] }
+    RunMetrics:
+      type: object
+      required: [run_id, case_id, total_ms, stages]
+      properties:
+        run_id: { type: string, format: uuid }
+        case_id: { type: string, format: uuid }
+        total_ms: { type: integer }
+        total_cost_usd: { type: number }
+        stages:
+          type: array
+          items:
+            type: object
+            required: [stage, model, latency_ms, input_tokens, output_tokens]
+            properties:
+              stage: { type: string }
+              model: { type: [string, 'null'] }
+              latency_ms: { type: integer }
+              input_tokens: { type: integer }
+              output_tokens: { type: integer }
+              cached_tokens: { type: integer }
+              cost_usd: { type: number }
+              attempts: { type: integer }
+              status: { type: string }

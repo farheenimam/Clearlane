@@ -1,0 +1,174 @@
+# Structured rules table (PDF section 5: "structured table first").
+# Every row cites a fetched official source (data/rules/sources.yaml) with a VERBATIM quote.
+# The loader (app.ingest.load) rejects any row whose quote is not found in the stored source text
+# (whitespace-normalised). `match_terms` are matching aids written by us to recognise goods descriptions;
+# they are NOT regulation text and are never shown as such.
+# status: verified = quote found in an official source fetched by us; still needs clearing-agent review
+#         (reviewed_by stays null until a human signs off).
+
+source_overrides:
+  psw-psqca-circular-annex-a-2023-updated:
+    number: "C. No. PSW/Dom/407"
+    effective_date: "2024-01-03"   # printed: "w.e.f. Wednesday 3rd January 2024"
+  psw-psqca-circular-annex-a-2023:
+    number: "C. No. PSW/Dom/407"
+    effective_date: "2024-01-03"
+    superseded_by: psw-psqca-circular-annex-a-2023-updated   # the "Updated" annex replaces it
+  drap-import-export-guidelines:
+    number: "QALT/GL/IE/003"
+    effective_date: "2022-04-30"   # printed: "Effective Date: 30-04-2022"
+
+psqca_release_order_quote: &psqca_ro
+  source_id: psw-psqca-circular-annex-a-2023-updated
+  quote: "falling under the purview of PSQCA as listed in the Appendix N of the import Policy order are advised to file Single Declaration (Imports) through PSW system for issuance of electronic Release Order from PSQCA"
+
+rules:
+  - id: psqca-electric-kettles
+    agency: PSQCA
+    product_label: Electric kettles and jugs (household)
+    hs_prefixes: ["8516.7100"]
+    match_terms: ["electric kettle", "kettle", "electric jug", "电热水壶", "电水壶"]
+    standard_ref: "PS 253"
+    requirement: "Listed under Appendix N of the Import Policy Order (PSQCA). Commercial imports need a PSQCA electronic Release Order through a PSW Single Declaration."
+    required_document: PSQCA Release Order
+    citations:
+      - source_id: psw-psqca-circular-annex-a-2023-updated
+        quote: "8516.7100 Electric kettles and jugs for household and similar purposes 253"
+      - *psqca_ro
+
+  - id: psqca-electric-irons
+    agency: PSQCA
+    product_label: Electric irons (household)
+    hs_prefixes: ["8516.4000"]
+    match_terms: ["electric iron", "steam iron", "dry iron", "电熨斗", "蒸汽熨斗"]
+    standard_ref: "PS 185"
+    requirement: "Listed under Appendix N of the Import Policy Order (PSQCA). Commercial imports need a PSQCA electronic Release Order through a PSW Single Declaration."
+    required_document: PSQCA Release Order
+    citations:
+      - source_id: psw-psqca-circular-annex-a-2023-updated
+        quote: "8516.4000 Electric irons for household or similar use 185"
+      - *psqca_ro
+
+  - id: psqca-microwave-ovens
+    agency: PSQCA
+    product_label: Household microwave ovens
+    hs_prefixes: ["8516.5010", "8516.5090"]
+    match_terms: ["microwave oven", "microwave", "微波炉"]
+    standard_ref: "PS 5254"
+    requirement: "Listed under Appendix N of the Import Policy Order (PSQCA). Commercial imports need a PSQCA electronic Release Order through a PSW Single Declaration."
+    required_document: PSQCA Release Order
+    citations:
+      - source_id: psw-psqca-circular-annex-a-2023-updated
+        quote: "8516.5010 8516.5090 Household micro wave ovens. 5254"
+      - *psqca_ro
+
+  - id: psqca-led-lamps
+    agency: PSQCA
+    product_label: Self-ballasted LED lamps for general lighting
+    hs_prefixes: ["8539.5010", "8539.5020"]
+    match_terms: ["led lamp", "led bulb", "led light bulb", "self-ballasted led", "led灯泡", "led球泡灯"]
+    standard_ref: "PS 5252"
+    requirement: "Listed under Appendix N of the Import Policy Order (PSQCA). Commercial imports need a PSQCA electronic Release Order through a PSW Single Declaration."
+    required_document: PSQCA Release Order
+    citations:
+      - source_id: psw-psqca-circular-annex-a-2023-updated
+        quote: "8539.5010 8539.5020 Self-Ballasted LED_lamps for General Lighting Services 5252"
+      - *psqca_ro
+
+  - id: psqca-lithium-batteries
+    agency: PSQCA
+    product_label: Secondary lithium cells and batteries for portable applications
+    hs_prefixes: ["8507.2000", "8507.6000"]
+    match_terms: ["lithium battery", "lithium-ion battery", "li-ion battery", "lithium cell", "power bank battery", "锂电池", "锂离子电池"]
+    standard_ref: "IEC 61960-3"
+    requirement: "Listed under Appendix N of the Import Policy Order (PSQCA). Commercial imports need a PSQCA electronic Release Order through a PSW Single Declaration."
+    required_document: PSQCA Release Order
+    citations:
+      - source_id: psw-psqca-circular-annex-a-2023-updated
+        quote: "8507.2000 8507.6000 Secondary Lithium cells and Batteries for portable Application. 61960-3"
+      - *psqca_ro
+
+  - id: psqca-infant-food
+    agency: PSQCA
+    product_label: Food preparations for infants or young children
+    hs_prefixes: ["1901.1000"]
+    match_terms: ["infant formula", "infant food", "baby food", "follow-on formula", "婴儿配方", "婴儿食品"]
+    standard_ref: "PS 1688"
+    requirement: "Listed under Appendix N of the Import Policy Order (PSQCA). Commercial imports need a PSQCA electronic Release Order through a PSW Single Declaration."
+    required_document: PSQCA Release Order
+    citations:
+      - source_id: psw-psqca-circular-annex-a-2023-updated
+        quote: "1901.1000 Food preparations suitable for Infants or young children 1688"
+      - *psqca_ro
+
+  - id: psqca-apple-juice
+    agency: PSQCA
+    product_label: Apple juice
+    hs_prefixes: ["2009.7100"]
+    match_terms: ["apple juice", "苹果汁"]
+    standard_ref: "PS 1739"
+    requirement: "Listed under Appendix N of the Import Policy Order (PSQCA). Commercial imports need a PSQCA electronic Release Order through a PSW Single Declaration."
+    required_document: PSQCA Release Order
+    citations:
+      - source_id: psw-psqca-circular-annex-a-2023-updated
+        quote: "2009.7100 Apple Juice 1739"
+      - *psqca_ro
+
+  - id: psqca-passenger-car-tyres
+    agency: PSQCA
+    product_label: Passenger car tyres
+    hs_prefixes: ["4011.1000"]
+    match_terms: ["passenger car tyre", "passenger car tire", "car tyre", "car tire", "pcr tyre", "pcr tire", "轿车轮胎"]
+    standard_ref: "PS ISO 4000-1"
+    requirement: "Listed under Appendix N of the Import Policy Order (PSQCA). Commercial imports need a PSQCA electronic Release Order through a PSW Single Declaration."
+    required_document: PSQCA Release Order
+    citations:
+      - source_id: psw-psqca-circular-annex-a-2023-updated
+        quote: "4011.1000 Passenger car tyres and Rims Part I (Tyres) 4000-1"
+      - *psqca_ro
+
+  - id: pta-terminal-equipment
+    agency: PTA
+    product_label: Telecom terminal equipment (mobile handsets, tablets, dongles, two-way radios, IoT/M2M devices)
+    hs_prefixes: []   # PTA FAQ does not state HS codes: matched by description only, flagged for human review
+    match_terms: ["mobile phone", "mobile handset", "smartphone", "smart phone", "cell phone", "tablet", "dongle", "two-way radio", "walkie talkie", "walkie-talkie", "gps tracker", "4g module", "lte module", "iot module", "手机", "智能手机", "对讲机", "平板电脑"]
+    standard_ref: null
+    requirement: "Commercial import of terminal equipment requires a PTA Type Approval certificate; customs clearance of type-approved terminals requires a PTA Certificate of Compliance (CoC)."
+    required_document: PTA Type Approval certificate and Certificate of Compliance (CoC)
+    citations:
+      - source_id: pta-ta-faqs-2025
+        quote: "Any applicant intends to import terminal equipment for commercial purposes in Pakistan shall require Type Approval certificate from PTA."
+      - source_id: pta-ta-faqs-2025
+        quote: "Certificate of Compliance (CoC): Required for clearance of type approved terminal import from customs after due verification by PTA."
+
+  - id: drap-medical-devices
+    agency: DRAP
+    product_label: Medical devices
+    hs_prefixes: []   # DRAP guideline does not list HS codes: description match only
+    match_terms: ["medical device", "surgical instrument", "syringe", "catheter", "blood pressure monitor", "glucometer", "pulse oximeter", "patient monitor", "医疗器械", "注射器", "血压计"]
+    standard_ref: null
+    requirement: "A medical device may be imported only by an importer with a valid medical device establishment licence and enlistment/registration; a DRAP clearance certificate is obtained online (ie.dra.gov.pk)."
+    required_document: DRAP clearance certificate (with establishment licence and enlistment/registration)
+    citations:
+      - source_id: drap-import-export-guidelines
+        quote: "A Medical device may be imported subject to the condition that the importer possesses a valid medical device establishment license and medical device enlistment or registration."
+      - source_id: drap-import-export-guidelines
+        quote: "The applicant shall apply online at ie.dra.gov.pk to obtain clearance certificate from the relevant field office of DRAP."
+
+  - id: drap-finished-drugs
+    agency: DRAP
+    product_label: Finished pharmaceutical and biological drugs
+    hs_prefixes: []
+    match_terms: ["tablets", "capsules", "injection", "syrup", "pharmaceutical", "medicine", "drug product", "vaccine", "药品", "胶囊", "片剂"]
+    standard_ref: null
+    requirement: "Registered finished drugs may be imported only by importers holding a valid marketing authorization/registration and a drug sale licence; a DRAP clearance certificate is obtained through ie.dra.gov.pk."
+    required_document: DRAP clearance certificate (finished drugs)
+    citations:
+      - source_id: drap-import-export-guidelines
+        quote: "Application for import of r egistered finished pharmaceutical and biological drug products can be made by the importers having valid marketing authorization / registration for that product (s), and has a drug sale license issued from the respective Provincial Health Department."
+      - source_id: drap-import-export-guidelines
+        quote: "to obtain a clearance certificate/ for clearance of consignments of finished drugs / biologicals from custom ports"
+
+# Not covered (could not be verified from a fetched official source on 2026-11-24):
+# - Food Authority import/labelling rules: pfa.gop.pk/food-laws/ returned only a menu; Act/Regulations PDFs not fetched.
+# - Import Policy Order 2022 full text: commerce.gov.pk returns 403 to automated clients.

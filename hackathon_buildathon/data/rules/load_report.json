@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "psqca-compulsory-list": "13 chunks",
+    "psw-psqca": "7 chunks",
+    "drap-authorized-products": "4 chunks",
+    "drap-import-export-guidelines": "61 chunks",
+    "pta-approved-equipments": "1 chunks",
+    "pfa-food-laws": "1 chunks",
+    "fbr-active-sros-import": "41 chunks",
+    "psw-psqca-circular-annex-a-2023-updated": "26 chunks",
+    "psw-psqca-circular-annex-a-2023": "27 chunks",
+    "pta-ta-faqs-2025": "17 chunks",
+    "pta-ta-procedures-2025-draft": "14 chunks"
+  },
+  "rules": {
+    "psqca-electric-kettles": "verified",
+    "psqca-electric-irons": "verified",
+    "psqca-microwave-ovens": "verified",
+    "psqca-led-lamps": "verified",
+    "psqca-lithium-batteries": "verified",
+    "psqca-infant-food": "verified",
+    "psqca-apple-juice": "verified",
+    "psqca-passenger-car-tyres": "verified",
+    "pta-terminal-equipment": "verified",
+    "drap-medical-devices": "verified",
+    "drap-finished-drugs": "verified"
+  },
+  "embedded_chunks": 212
+}

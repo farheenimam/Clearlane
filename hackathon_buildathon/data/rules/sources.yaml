@@ -1,0 +1,70 @@
+# Official sources for the rules table and RAG corpus.
+# effective_date: ONLY if printed in the source itself; otherwise null.
+# Fetched metadata (fetched_at, sha256, http_status) is written to fetch_log.json by `python -m app.ingest.fetch`.
+sources:
+  - id: psqca-compulsory-list
+    url: http://psqca.com.pk/confirmity-assessment-ca/list-of-compulsory-item-to-meet-pakistan-standards/
+    title: List Of Compulsory Item to meet Pakistan Standards
+    issuer: Pakistan Standards and Quality Control Authority (PSQCA)
+    number: null
+    effective_date: null
+  - id: psw-psqca
+    url: https://www.psw.gov.pk/psqca
+    title: PSQCA | Pakistan Single Window
+    issuer: Pakistan Single Window (PSW)
+    number: null
+    effective_date: null
+  - id: drap-authorized-products
+    url: https://www.dra.gov.pk/therapeutic-goods/import-export/authorized-products/
+    title: Authorized Products – Drug Regulatory Authority of Pakistan
+    issuer: Drug Regulatory Authority of Pakistan (DRAP)
+    number: null
+    effective_date: null
+  - id: drap-import-export-guidelines
+    url: https://www.dra.gov.pk/wp-content/uploads/2022/04/Import-and-Export-guidelines-Final.pdf
+    title: Import and Export Guidelines (DRAP)
+    issuer: Drug Regulatory Authority of Pakistan (DRAP)
+    number: null
+    effective_date: null
+  - id: pta-approved-equipments
+    url: https://www.pta.gov.pk/approved-equipments
+    title: Approved Equipment(s) – PTA
+    issuer: Pakistan Telecommunication Authority (PTA)
+    number: null
+    effective_date: null
+  - id: pfa-food-laws
+    url: https://pfa.gop.pk/food-laws/
+    title: Food Laws – Punjab Food Authority
+    issuer: Punjab Food Authority (PFA)
+    number: null
+    effective_date: null
+  - id: fbr-active-sros-import
+    url: https://www.fbr.gov.pk/ActiveSrosImport
+    title: Active SROs (Import) – FBR
+    issuer: Federal Board of Revenue (FBR)
+    number: null
+    effective_date: null
+  - id: psw-psqca-circular-annex-a-2023-updated
+    url: https://www.psw.gov.pk/media//SRO/Annex%20A%20PSQCA%20Circular%20December%202023%20Updated.pdf
+    title: Annex A PSQCA Circular December 2023 (Updated)
+    issuer: Pakistan Single Window (PSW)
+    number: null
+    effective_date: null
+  - id: psw-psqca-circular-annex-a-2023
+    url: https://psw.gov.pk/media//uploaded-files/Annex%20A%20PSQCA%20Circular%20December%202023.pdf
+    title: Annex A PSQCA Circular December 2023
+    issuer: Pakistan Single Window (PSW)
+    number: null
+    effective_date: null
+  - id: pta-ta-faqs-2025
+    url: https://www.pta.gov.pk/assets/media/2025-07-23-TA-FAQs.pdf
+    title: Type Approval FAQs (PTA, 2025-07-23)
+    issuer: Pakistan Telecommunication Authority (PTA)
+    number: null
+    effective_date: null
+  - id: pta-ta-procedures-2025-draft
+    url: https://www.pta.gov.pk/assets/media/2025-07-23-PDF-Type_Approval-ProceduresFinal_Draft.pdf
+    title: Type Approval Procedure User Guidelines (PTA, file marked "Final Draft", 2025-07-23)
+    issuer: Pakistan Telecommunication Authority (PTA)
+    number: null
+    effective_date: null

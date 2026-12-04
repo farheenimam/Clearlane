@@ -1,0 +1,3 @@
+# Module report: API
+25+ routes per api/openapi.yaml (+ POST /v1/org/members to add clearing agents). Auth: argon2id + JWT httpOnly cookie, CSRF double-submit, roles importer/clearing_agent, tenant isolation via repository filters + Postgres RLS (role app_rls). Uploads: HMAC-signed PUT/GET URLs, size cap, magic-byte check. Rate limits (in-memory, single process). SSE status stream. Overrides re-run verdict+checklist. Supplier send only after approval to allowlisted contact (SMTP if configured, else WhatsApp/copy hand-off). Label check returns 501.
+Tests: 62 passed (incl. CSRF, roles, tenant isolation, upload abuse). Lint clean.

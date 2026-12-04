@@ -1,0 +1,45 @@
+# secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# large / personal media
+*.mp4
+*.mov
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# node
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+
+# data
+data/objects/
+data/sources/raw/
+tests/fixtures/real_redacted/*
+!tests/fixtures/real_redacted/.gitkeep
+reports/lighthouse/*.html
+
+# os
+.DS_Store
+Thumbs.db
+
+# local runtime data
+data/pg/
+data/objects/
+backend/.venv-locked/
+reports/_*.log
+web/tsconfig.tsbuildinfo

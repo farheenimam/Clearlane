@@ -1,0 +1,94 @@
+{
+  "case_id": "ed872af0-4dde-432e-a6ea-cc343667c26d",
+  "documents": [
+    {
+      "type": "commercial_invoice",
+      "status": "extracted",
+      "model": "gemini-3.6-flash",
+      "net_weight": {
+        "bbox": [
+          0.352,
+          0.401,
+          0.418,
+          0.413
+        ],
+        "page": 1,
+        "value": "4,600.00",
+        "confidence": 0.99
+      }
+    },
+    {
+      "type": "packing_list",
+      "status": "extracted",
+      "model": "gemini-3.6-flash",
+      "net_weight": {
+        "bbox": [
+          0.352,
+          0.272,
+          0.413,
+          0.284
+        ],
+        "page": 1,
+        "value": "4,060.00",
+        "confidence": 0.99
+      }
+    },
+    {
+      "type": "bill_of_lading",
+      "status": "extracted",
+      "model": "gemini-3.6-flash",
+      "net_weight": {
+        "bbox": null,
+        "page": 1,
+        "value": null,
+        "confidence": 1.0
+      }
+    }
+  ],
+  "findings_run1": [
+    "PK.PSQCA.PERMIT_MISSING:open",
+    "XCHK.INCOTERM.FREIGHT:open",
+    "XCHK.QTY.TOTAL:open",
+    "XCHK.WEIGHT.NET:open"
+  ],
+  "verdict": {
+    "outcome": "hold_risk",
+    "llm_urdu": false,
+    "model": null,
+    "text_ur": "روکے جانے کا خطرہ: ان مسائل کے ساتھ کسٹمز کنسائنمنٹ روک سکتا ہے۔ پہلے انہیں حل کریں۔\n1. [رکاوٹ] Total quantity or unit differs between invoice and packing list\n   انوائس: 2500 PCS | پیکنگ لسٹ: 2400 PCS\n2. [رکاوٹ] Net weight differs between invoice and packing list\n   انوائس: 4,600.00 KGS | پیکنگ لسٹ: 4,060.00 KGS\n3. [پاکستان پرمٹ] Electric kettles and jugs (household): PSQCA Release Order not found in the documents\n   انوائس: 85167100 | مطلوب: PSQCA Release Order\n4. [انتباہ] Incoterm FOB does not fit freight prepaid\n   انوائس: FOB NINGBO | بل آف لیڈنگ: FREIGHT PREPAID"
+  },
+  "supplier_zh": {
+    "llm": true,
+    "body": "尊敬的 Ningbo Bright Electric 团队，您好！我是 Indus Home Appliances (Pvt) Ltd 的代表。感谢贵司的发货。我们在审核贵司提供的装运单据时，发现以下几处不一致的情况，敬请核实并更正相关单据：1. 商业发票显示 2500 PCS，而装运单据/装箱单显示 2400 PCS。2. 商业发票显示净重 4,600.00 KGS，而装箱单显示 4,060.00 KGS。3. 商业发票的贸易术语为 FOB NINGBO，但提单显示 FREIGHT PREPAID。请核对上述各项的正确信息，并重新出具有关单据以确保一致。谢谢您的配合！"
+  },
+  "findings_after_recheck": [
+    "PK.PSQCA.PERMIT_MISSING:closed",
+    "PK.PSQCA.PERMIT_MISSING:open",
+    "XCHK.INCOTERM.FREIGHT:open",
+    "XCHK.QTY.TOTAL:closed",
+    "XCHK.WEIGHT.NET:closed"
+  ],
+  "llm_calls": [
+    "intake:gemini-3.5-flash-lite:ok:1984ms",
+    "intake:gemini-3.5-flash-lite:ok:6561ms",
+    "intake:gemini-3.5-flash-lite:ok:10593ms",
+    "extraction:gemini-3.8-flash:error:12468ms",
+    "extraction:gemini-3.8-flash:error:6063ms",
+    "extraction:gemini-3.8-flash:error:10593ms",
+    "extraction:gemini-3.6-flash:ok:14140ms",
+    "extraction:gemini-3.6-flash:ok:16063ms",
+    "extraction:gemini-3.6-flash:ok:24860ms",
+    "verdict:gemini-3.8-flash:error:6109ms",
+    "verdict:gemini-3.6-flash:ok:10686ms",
+    "verdict:gemini-3.8-flash:error:6906ms",
+    "verdict:gemini-3.6-flash:error:33313ms",
+    "intake:gemini-3.5-flash-lite:ok:2110ms",
+    "extraction:gemini-3.8-flash:error:8234ms",
+    "extraction:gemini-3.6-flash:ok:17515ms",
+    "verdict:gemini-3.8-flash:error:8905ms",
+    "verdict:gemini-3.6-flash:ok:21047ms",
+    "verdict:gemini-3.8-flash:error:5875ms",
+    "verdict:gemini-3.6-flash:ok:7266ms"
+  ],
+  "cost_usd": 0.00223
+}

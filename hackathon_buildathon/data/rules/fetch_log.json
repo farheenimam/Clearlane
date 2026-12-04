@@ -1,0 +1,112 @@
+{
+  "psqca-compulsory-list": {
+    "ok": true,
+    "fetched_at": "2026-11-23T19:56:06.184100+00:00",
+    "sha256": "ba030aa4ecfa3a282f2660902b8c84d2f46b2d7192215661c351ac388e09b492",
+    "ext": "html",
+    "http_status": 200,
+    "final_url": "https://www.psqca.com.pk/confirmity-assessment-ca/list-of-compulsory-item-to-meet-pakistan-standards/",
+    "via": "http",
+    "bytes": 151326
+  },
+  "psw-psqca": {
+    "ok": true,
+    "fetched_at": "2026-11-23T19:56:09.216964+00:00",
+    "sha256": "1d96566d15d45e8fd794e56a563ab80854ed4d8cde1658e304e705f91326f46b",
+    "ext": "html",
+    "http_status": 200,
+    "final_url": "https://www.psw.gov.pk/psqca",
+    "via": "http",
+    "bytes": 97464
+  },
+  "drap-authorized-products": {
+    "ok": true,
+    "fetched_at": "2026-11-23T19:56:12.217217+00:00",
+    "sha256": "ce581bb605213dcfdf2cd452eed1eb2b896997d40a6fe481dc64dd6458861e0d",
+    "ext": "html",
+    "http_status": 200,
+    "final_url": "https://www.dra.gov.pk/therapeutic-goods/import-export/authorized-products/",
+    "via": "http",
+    "bytes": 128588
+  },
+  "drap-import-export-guidelines": {
+    "ok": true,
+    "fetched_at": "2026-11-23T19:56:15.323916+00:00",
+    "sha256": "63ec01bac47a4ed622f221bcd6afcaff2756cc41a93957c645623d4c96b835de",
+    "ext": "pdf",
+    "http_status": 200,
+    "final_url": "https://www.dra.gov.pk/wp-content/uploads/2022/04/Import-and-Export-guidelines-Final.pdf",
+    "via": "http",
+    "bytes": 623504
+  },
+  "pta-approved-equipments": {
+    "ok": true,
+    "fetched_at": "2026-11-23T19:56:15.666961+00:00",
+    "sha256": "41f4726f9854193e047e1c3d6e4ba45cf9f67e06d71634218fd26b91c5e611d3",
+    "ext": "html",
+    "http_status": 200,
+    "final_url": "https://www.pta.gov.pk/approved-equipments",
+    "via": "http",
+    "bytes": 155361
+  },
+  "pfa-food-laws": {
+    "ok": true,
+    "fetched_at": "2026-11-23T19:56:37.315808+00:00",
+    "sha256": "f26a5e8d2af4ba30c7f259d5a20ad9b508c6ffca495d929177e6410f7f7df4d4",
+    "ext": "html",
+    "http_status": 200,
+    "final_url": "https://pfa.gop.pk/food-laws/",
+    "via": "http",
+    "bytes": 179568
+  },
+  "fbr-active-sros-import": {
+    "ok": true,
+    "fetched_at": "2026-11-23T19:56:38.652657+00:00",
+    "sha256": "b599edd2f8da03afd525c863c76656a5a57c555edafb97ad11dd3bfd74581980",
+    "ext": "html",
+    "http_status": 200,
+    "final_url": "https://www.fbr.gov.pk/ActiveSrosImport",
+    "via": "http",
+    "bytes": 222181
+  },
+  "psw-psqca-circular-annex-a-2023-updated": {
+    "ok": true,
+    "fetched_at": "2026-11-23T20:08:51.814642+00:00",
+    "sha256": "ab586f8fefaadf4bbf70aa59f71026b97ee17d5b72817cb35943fd5ff8b678ac",
+    "ext": "pdf",
+    "http_status": 200,
+    "final_url": "https://www.psw.gov.pk/media//SRO/Annex%20A%20PSQCA%20Circular%20December%202023%20Updated.pdf",
+    "via": "http",
+    "bytes": 398681
+  },
+  "psw-psqca-circular-annex-a-2023": {
+    "ok": true,
+    "fetched_at": "2026-11-23T20:08:52.787207+00:00",
+    "sha256": "d97a6ccba915579aebc49a7fec90e75ea5e4ca706c9b6c5ad9c189a30036db15",
+    "ext": "pdf",
+    "http_status": 200,
+    "final_url": "https://psw.gov.pk/media//uploaded-files/Annex%20A%20PSQCA%20Circular%20December%202023.pdf",
+    "via": "http",
+    "bytes": 471037
+  },
+  "pta-ta-faqs-2025": {
+    "ok": true,
+    "fetched_at": "2026-11-23T20:08:53.318396+00:00",
+    "sha256": "a602a6fecbea8bbf1ae98138de58fc61b024a637c60a3e987ab1d16a53982403",
+    "ext": "pdf",
+    "http_status": 200,
+    "final_url": "https://www.pta.gov.pk/assets/media/2025-07-23-TA-FAQs.pdf",
+    "via": "http",
+    "bytes": 201786
+  },
+  "pta-ta-procedures-2025-draft": {
+    "ok": true,
+    "fetched_at": "2026-11-23T20:09:14.917893+00:00",
+    "sha256": "0e48442a5b161b7eaaf3e1f1fcd495f9f110a71bb7036e694ff31123877396dd",
+    "ext": "pdf",
+    "http_status": 200,
+    "final_url": "https://www.pta.gov.pk/assets/media/2025-07-23-PDF-Type_Approval-ProceduresFinal_Draft.pdf",
+    "via": "http",
+    "bytes": 349214
+  }
+}
