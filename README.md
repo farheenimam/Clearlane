@@ -82,6 +82,7 @@ uploaded documents are treated as untrusted (prompt-injection detection in EN/ZH
 ```
 backend/   FastAPI API, agents, pipeline, tests, evals   (Python 3.12)
 web/       Clearlane dashboard                          (Next.js 15)
+import-landing/  Clearlane landing page                 (Next.js)
 data/rules/  official sources (raw files + hashes) and the rules table
 tests/fixtures/synthetic/  SYNTHETIC test documents with planted errors (never used at runtime)
 reports/   module reports, real Gemini run, screenshots

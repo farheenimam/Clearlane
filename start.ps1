@@ -56,7 +56,7 @@ if ($webReady) {
   Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$root\web'; if (-not (Test-Path .next)) { npm run build }; npm start"
 }
 
-$landing = Join-Path (Split-Path $root -Parent) "import-landing"
+$landing = Join-Path $root "import-landing"
 if (Test-Path $landing) {
   if (Test-Endpoint "http://127.0.0.1:3001/") {
     Write-Host "Landing page is already running; reusing it."
