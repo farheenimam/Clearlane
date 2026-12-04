@@ -9,28 +9,63 @@ if (-not (Test-Path $py)) {
   exit 1
 }
 
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$root\backend'; `$env:PYTHONUTF8='1'; & '$py' -m uvicorn app.main:app --host 127.0.0.1 --port 8000"
-
-Write-Host "Waiting for the API to finish starting..."
-$apiReady = $false
-for ($i = 0; $i -lt 120; $i++) {
+function Test-Endpoint([string]$url) {
   try {
-    Invoke-WebRequest "http://127.0.0.1:8000/healthz" -UseBasicParsing -TimeoutSec 2 | Out-Null
-    $apiReady = $true
-    break
+    Invoke-WebRequest $url -UseBasicParsing -TimeoutSec 2 | Out-Null
+    return $true
   } catch {
-    Start-Sleep -Seconds 1
+    return $false
   }
 }
-if (-not $apiReady) {
-  Write-Host "The API did not become ready. Check the API window for its startup error; the dashboard was not started." -ForegroundColor Red
-  exit 1
+
+function Test-ListeningPort([int]$port) {
+  return [bool](Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue)
 }
 
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$root\web'; if (-not (Test-Path .next)) { npm run build }; npm start"
+$apiReady = Test-Endpoint "http://127.0.0.1:8000/healthz"
+if ($apiReady) {
+  Write-Host "API is already running; reusing it."
+} else {
+  if (Test-ListeningPort 8000) {
+    Write-Host "Port 8000 is occupied, but the Clearlane API health check failed. Check the process using port 8000." -ForegroundColor Red
+    exit 1
+  }
+
+  Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$root\backend'; `$env:PYTHONUTF8='1'; & '$py' -m uvicorn app.main:app --host 127.0.0.1 --port 8000"
+  Write-Host "Waiting for the API to finish starting..."
+  for ($i = 0; $i -lt 120; $i++) {
+    if (Test-Endpoint "http://127.0.0.1:8000/healthz") {
+      $apiReady = $true
+      break
+    }
+    Start-Sleep -Seconds 1
+  }
+  if (-not $apiReady) {
+    Write-Host "The API did not become ready. Check the API window for its startup error; the dashboard was not started." -ForegroundColor Red
+    exit 1
+  }
+}
+
+$webReady = Test-Endpoint "http://127.0.0.1:3000/login"
+if ($webReady) {
+  Write-Host "Dashboard is already running; reusing it."
+} elseif (Test-ListeningPort 3000) {
+  Write-Host "Port 3000 is occupied, but the dashboard did not respond. Check the process using port 3000." -ForegroundColor Red
+  exit 1
+} else {
+  Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$root\web'; if (-not (Test-Path .next)) { npm run build }; npm start"
+}
+
 $landing = Join-Path (Split-Path $root -Parent) "import-landing"
 if (Test-Path $landing) {
-  Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$landing'; if (-not (Test-Path .next)) { npm run build }; npm start"
+  if (Test-Endpoint "http://127.0.0.1:3001/") {
+    Write-Host "Landing page is already running; reusing it."
+  } elseif (Test-ListeningPort 3001) {
+    Write-Host "Port 3001 is occupied, but the landing page did not respond." -ForegroundColor Red
+    exit 1
+  } else {
+    Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$landing'; if (-not (Test-Path .next)) { npm run build }; npm start"
+  }
   Write-Host "Landing:   http://localhost:3001"
 }
 Write-Host "API:       http://127.0.0.1:8000/v1/docs"

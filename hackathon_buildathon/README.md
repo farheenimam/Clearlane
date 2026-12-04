@@ -75,11 +75,13 @@ powershell -ExecutionPolicy Bypass -File .\start.ps1
 
 The launcher waits for `http://127.0.0.1:8000/healthz` before starting the dashboard. If it times out, check the
 API window for a database, migration, or configuration error; the dashboard's `/v1` proxy cannot connect until the API is listening.
+If the API or dashboard is already responding, the launcher reuses it instead of starting another server on the same port.
 
 Or manually, in two terminals:
 
 ```powershell
 # terminal 1 — API on :8000
+# Run this only if no API is already listening on port 8000.
 cd backend
 & "$HOME\.venvs\importcheck\Scripts\python.exe" -m uvicorn app.main:app --port 8000
 
