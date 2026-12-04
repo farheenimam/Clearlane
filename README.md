@@ -81,6 +81,10 @@ Safety rails: the cross-check is deterministic code (no LLM); LLM text must pass
 numbers, names or IDs); compliance flags quote official text verbatim or say "cannot confirm, needs human review";
 uploaded documents are treated as untrusted (prompt-injection detection in EN/ZH/UR).
 
+<p align="center">
+  <img src="clearlane_agent_workflow_animated.svg" alt="Clearlane agent workflow">
+</p>
+
 ## Folders
 
 ```
