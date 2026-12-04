@@ -42,6 +42,8 @@ human; actions are audited.
 
 Agent code lives in `backend/app/agents/`; the pipeline coordinates the stages.
 
+![Demo](Clearlane_Agent_Workflow_Progression.gif)
+
 ## Models used
 
 The project uses Google's Gemini models, selected per stage and configured in `backend/app/config/models.yaml`.
