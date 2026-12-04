@@ -9,7 +9,7 @@ Goods Declaration (GD) is filed. It checks commercial invoices, packing lists, a
 an auditable, human-reviewable result.
 
 <p align="center">
-  <img src="reports/screens/overview.png" alt="Clearlane dashboard overview" width="100%">
+  <img src="prototype_image.png" alt="Clearlane dashboard overview" width="100%">
 </p>
 
 ## Problem and solution
